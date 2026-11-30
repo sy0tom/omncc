@@ -1,0 +1,2 @@
+- Tests cover the change.
+- Errors are handled.

@@ -1,0 +1,34 @@
+spec_version: 1
+name: root
+instructions: prompts/root.md
+executor:
+  type: omnigent
+  config:
+    harness: codex
+skills: [shared]
+tools:
+  docs:
+    type: mcp
+    url: https://example.com/mcp
+  agents: [implementer]
+
+omncc_resources:
+  skills:
+    shared:
+      path: skills/shared
+    review:
+      path: skills/review
+  agents:
+    implementer:
+      path: agents/implementer.md
+      skills: [shared]
+      executor:
+        type: omnigent
+        config:
+          harness: claude-sdk
+      tools:
+        agents: [reviewer]
+    reviewer:
+      path: agents/reviewer.md
+      description: reviews diffs
+      skills: [review, shared]

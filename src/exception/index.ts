@@ -1,0 +1,1 @@
+export { OmncBuildError } from "./OmncBuildError";

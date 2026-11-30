@@ -1,0 +1,26 @@
+{
+  "name": "omncc",
+  "version": "0.0.0",
+  "description": "",
+  "author": "sy0tom",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "typecheck": "bun check",
+    "test": "bun test",
+    "test:ut": "bun test tests/ut",
+    "test:it": "bun test tests/it",
+    "test:e2e": "bun test tests/e2e",
+    "test:coverage": "bun test tests/ut --coverage && bun scripts/checkLayerCoverage.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "commander": "^15.1.0"
+  }
+}
