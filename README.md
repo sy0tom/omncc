@@ -41,9 +41,10 @@ omncc_resources:
 
 ## ドキュメント
 
-| ドキュメント                                               | 内容                                     |
-| ---------------------------------------------------------- | ---------------------------------------- |
-| [docs/spec/](docs/spec/README.md)                          | 入力と出力の形式、変換のルール、検証     |
-| [docs/develop/setup.md](docs/develop/setup.md)             | 開発環境のセットアップとよく使うコマンド |
-| [docs/develop/tech-stack.md](docs/develop/tech-stack.md)   | 技術スタックとソースの構成               |
-| [docs/develop/test-policy.md](docs/develop/test-policy.md) | テストの種類とカバレッジの方針           |
+| ドキュメント                                               | 内容                                              |
+| ---------------------------------------------------------- | ------------------------------------------------- |
+| [docs/spec/](docs/spec/README.md)                          | 入力と出力の形式、変換のルール、検証              |
+| [docs/develop/setup.md](docs/develop/setup.md)             | 開発環境のセットアップとよく使うコマンド          |
+| [docs/develop/tech-stack.md](docs/develop/tech-stack.md)   | 技術スタックとソースの構成                        |
+| [docs/develop/test-policy.md](docs/develop/test-policy.md) | テストの種類とカバレッジの方針                    |
+| [docs/develop/ci.md](docs/develop/ci.md)                   | CI のジョブ、action の固定、fork からの PR の扱い |

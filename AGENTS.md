@@ -16,11 +16,12 @@ omncc 形式の YAML を omnigent のディレクトリ形式(bundle)に変換�
 
 必要になったときに読む。
 
-| いつ読むか                                             | ファイル                                                                                        |
-| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| 入力と出力の形式、変換のルール、検証を確かめる、変える | [docs/spec/README.md](docs/spec/README.md)                                                      |
-| 開発環境を用意する、コマンドを実行する                 | [docs/develop/setup.md](docs/develop/setup.md)                                                  |
-| ファイルを追加する、どの層に置くかを決める             | [docs/develop/tech-stack.md](docs/develop/tech-stack.md)                                        |
-| テストを追加する、fixtures を作る、カバレッジを見る    | [docs/develop/test-policy.md](docs/develop/test-policy.md)                                      |
-| omnigent の設定のキーや制約を確かめる                  | [AGENT_YAML_SPEC.md](https://github.com/omnigent-ai/omnigent/blob/main/docs/AGENT_YAML_SPEC.md) |
-| Bun の API の使い方を確かめる                          | `node_modules/bun-types/docs/**.mdx`                                                            |
+| いつ読むか                                                  | ファイル                                                                                        |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| 入力と出力の形式、変換のルール、検証を確かめる、変える      | [docs/spec/README.md](docs/spec/README.md)                                                      |
+| 開発環境を用意する、コマンドを実行する                      | [docs/develop/setup.md](docs/develop/setup.md)                                                  |
+| ファイルを追加する、どの層に置くかを決める                  | [docs/develop/tech-stack.md](docs/develop/tech-stack.md)                                        |
+| テストを追加する、fixtures を作る、カバレッジを見る         | [docs/develop/test-policy.md](docs/develop/test-policy.md)                                      |
+| workflow を変える、CI の失敗を調べる、fork の PR を承認する | [docs/develop/ci.md](docs/develop/ci.md)                                                        |
+| omnigent の設定のキーや制約を確かめる                       | [AGENT_YAML_SPEC.md](https://github.com/omnigent-ai/omnigent/blob/main/docs/AGENT_YAML_SPEC.md) |
+| Bun の API の使い方を確かめる                               | `node_modules/bun-types/docs/**.mdx`                                                            |
