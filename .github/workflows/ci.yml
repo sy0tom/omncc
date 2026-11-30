@@ -30,6 +30,18 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
 
+  validate:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version: 1.4.5
+      - run: bun x --package renovate renovate-config-validator --strict
+
   lint:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
@@ -70,9 +82,51 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+      # renovate.json の constraints.ghActionsLock とそろえる
       - run: gh extension install github/gh-actions-lock --pin v0.5.1
         env:
           GH_TOKEN: ${{ github.token }}
       - run: gh actions-lock --verify
         env:
+          GH_TOKEN: ${{ github.token }}
+
+  dependabot-automerge:
+    needs: [typecheck, validate, lint, test, actions-lock]
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: metadata
+        uses: dependabot/fetch-metadata@v3.1.0
+      - name: Label the update type
+        run: |
+          case "$UPDATE_TYPE" in
+            version-update:semver-major) label=major ;;
+            version-update:semver-minor) label=minor ;;
+            version-update:semver-patch) label=patch ;;
+            *) exit 0 ;;
+          esac
+          gh pr edit "$PR_URL" --add-label "$label"
+        env:
+          UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ github.token }}
+      - name: Merge minor and patch updates
+        run: |
+          case "$UPDATE_TYPE" in
+            version-update:semver-patch) ;;
+            version-update:semver-minor)
+              # 0.x の minor は破壊的変更を含みうるため手動でレビューする
+              case "${PREVIOUS_VERSION#v}" in 0.*) exit 0 ;; esac
+              ;;
+            *) exit 0 ;;
+          esac
+          gh pr merge "$PR_URL" --squash
+        env:
+          UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
+          PREVIOUS_VERSION: ${{ steps.metadata.outputs.previous-version }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ github.token }}
