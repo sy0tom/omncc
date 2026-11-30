@@ -53,7 +53,7 @@ if (!(await lcovFile.exists())) {
 
 const layers = parseLcov(await lcovFile.text());
 const rows = [...layers.entries()]
-  .sort(([a], [b]) => a.localeCompare(b))
+  .toSorted(([a], [b]) => a.localeCompare(b))
   .map(([layer, t]) => {
     const lines = ratio(t.linesHit, t.linesFound);
     const functions = ratio(t.functionsHit, t.functionsFound);

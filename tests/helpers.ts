@@ -31,7 +31,7 @@ export async function listFiles(dir: string): Promise<string[]> {
   return entries
     .filter((entry) => entry.isFile())
     .map((entry) => relative(dir, join(entry.parentPath, entry.name)))
-    .sort();
+    .toSorted();
 }
 
 export async function readYaml(path: string): Promise<any> {
