@@ -9,7 +9,9 @@
     "prepare": "lefthook install",
     "start": "bun run src/index.ts",
     "typecheck": "bun check",
-    "lint": "oxlint --deny-warnings",
+    "lint": "bun run lint:ts && bun run lint:md",
+    "lint:ts": "oxlint --deny-warnings",
+    "lint:md": "markdownlint-cli2 \"**/*.md\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "bun test",
@@ -21,6 +23,7 @@
   "devDependencies": {
     "@types/bun": "latest",
     "lefthook": "2.2.4",
+    "markdownlint-cli2": "0.24.2",
     "oxlint": "1.96.0",
     "prettier": "3.10.1"
   },

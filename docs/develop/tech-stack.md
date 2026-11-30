@@ -1,13 +1,15 @@
 # 技術スタック
 
-| 用途     | 使うもの                                                      |
-| -------- | ------------------------------------------------------------- |
-| 実行環境 | Bun(YAML の読み書き、ファイル操作、テストも Bun の機能を使う) |
-| 言語     | TypeScript 7(型の検査は `bun check`)                          |
-| CLI      | commander                                                     |
-| lint     | oxlint(`.oxlintrc.json`)                                      |
-| 書式     | prettier(`.prettierrc.json`)                                  |
-| git hook | lefthook(`lefthook.yml`)                                      |
+| 用途       | 使うもの                                                                    |
+| ---------- | --------------------------------------------------------------------------- |
+| 実行環境   | Bun(YAML の読み書き、ファイル操作、テストも Bun の機能を使う)               |
+| 言語       | TypeScript 7(型の検査は `bun check`)                                        |
+| CLI        | commander                                                                   |
+| lint       | oxlint(`.oxlintrc.json`)                                                    |
+| Markdown   | markdownlint-cli2(`.markdownlint-cli2.jsonc`。行は 80 文字以内、表は対象外) |
+| 依存の更新 | Renovate、Dependabot([dependencies.md](dependencies.md))                    |
+| 書式       | prettier(`.prettierrc.json`)                                                |
+| git hook   | lefthook(`lefthook.yml`)                                                    |
 
 ## ソースの構成
 

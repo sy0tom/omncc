@@ -8,7 +8,8 @@ omncc 形式の YAML を omnigent のディレクトリ形式(bundle)に変換�
 - 層の依存の向き(cli → usecase → domain、infrastructure)を守る。domain ではファイルに触れない。
 - 別のディレクトリは `@/<ディレクトリ>` のエイリアスで、各ディレクトリの `index.ts` を通して import する。
 - omncc は omncc の設定だけを検証する。omnigent の設定の制約は omnigent に任せる。
-- コードを変えたら `bun run typecheck`、`bun run lint`、`bun run format:check`、`bun test` を通す。
+- コードを変えたら `bun run typecheck`、`bun run lint`、`bun run format:check`、
+  `bun test` を通す。
   ut のカバレッジは層ごとに 90% 以上を保つ(`bun run test:coverage`)。
 - pre-commit の hook を `--no-verify` で飛ばさない。
 - 仕様や開発の方法が変わるときは、`docs/` の該当ファイルも更新する。
@@ -24,5 +25,6 @@ omncc 形式の YAML を omnigent のディレクトリ形式(bundle)に変換�
 | ファイルを追加する、どの層に置くかを決める                  | [docs/develop/tech-stack.md](docs/develop/tech-stack.md)                                        |
 | テストを追加する、fixtures を作る、カバレッジを見る         | [docs/develop/test-policy.md](docs/develop/test-policy.md)                                      |
 | workflow を変える、CI の失敗を調べる、fork の PR を承認する | [docs/develop/ci.md](docs/develop/ci.md)                                                        |
+| 依存を足す、更新する、Renovate と Dependabot の PR を扱う   | [docs/develop/dependencies.md](docs/develop/dependencies.md)                                    |
 | omnigent の設定のキーや制約を確かめる                       | [AGENT_YAML_SPEC.md](https://github.com/omnigent-ai/omnigent/blob/main/docs/AGENT_YAML_SPEC.md) |
 | Bun の API の使い方を確かめる                               | `node_modules/bun-types/docs/**.mdx`                                                            |

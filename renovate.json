@@ -1,4 +1,48 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"]
+  "extends": ["config:recommended"],
+  "ignorePresets": ["group:monorepos", "group:recommended"],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "enabledManagers": ["bun", "github-actions"],
+  "constraints": {
+    "ghActionsLock": "v0.5.1"
+  },
+  "labels": ["dependencies", "renovate"],
+  "platformAutomerge": false,
+  "vulnerabilityAlerts": {
+    "enabled": false
+  },
+  "packageRules": [
+    {
+      "matchManagers": ["bun"],
+      "addLabels": ["bun"]
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "addLabels": ["github-actions"]
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["major"]
+    },
+    {
+      "matchUpdateTypes": ["minor"],
+      "addLabels": ["minor"]
+    },
+    {
+      "matchUpdateTypes": ["patch"],
+      "addLabels": ["patch"]
+    },
+    {
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "0.x の minor は破壊的変更を含みうるため手動でレビューする",
+      "matchCurrentValue": "/^[~^]?0\\./",
+      "matchUpdateTypes": ["minor"],
+      "automerge": false
+    }
+  ]
 }
