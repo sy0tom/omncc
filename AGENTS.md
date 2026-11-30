@@ -12,6 +12,8 @@ omncc 形式の YAML を omnigent のディレクトリ形式(bundle)に変換�
   `bun test` を通す。
   ut のカバレッジは層ごとに 90% 以上を保つ(`bun run test:coverage`)。
 - pre-commit の hook を `--no-verify` で飛ばさない。
+- PR のタイトルは Conventional Commits(`feat: ...`、`fix: ...`)にする。
+  squash merge の要約行になり、release-please が版を決めるのに使う。
 - 仕様や開発の方法が変わるときは、`docs/` の該当ファイルも更新する。
 
 ## 参照先
@@ -26,5 +28,6 @@ omncc 形式の YAML を omnigent のディレクトリ形式(bundle)に変換�
 | テストを追加する、fixtures を作る、カバレッジを見る         | [docs/develop/test-policy.md](docs/develop/test-policy.md)                                      |
 | workflow を変える、CI の失敗を調べる、fork の PR を承認する | [docs/develop/ci.md](docs/develop/ci.md)                                                        |
 | 依存を足す、更新する、Renovate と Dependabot の PR を扱う   | [docs/develop/dependencies.md](docs/develop/dependencies.md)                                    |
+| リリースする、npm への公開の設定を変える                    | [docs/develop/release.md](docs/develop/release.md)                                              |
 | omnigent の設定のキーや制約を確かめる                       | [AGENT_YAML_SPEC.md](https://github.com/omnigent-ai/omnigent/blob/main/docs/AGENT_YAML_SPEC.md) |
 | Bun の API の使い方を確かめる                               | `node_modules/bun-types/docs/**.mdx`                                                            |

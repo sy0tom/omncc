@@ -8,5 +8,5 @@
   "env": {
     "builtin": true
   },
-  "ignorePatterns": ["coverage/**", "tests/e2e/output/**"]
+  "ignorePatterns": ["coverage/**", "dist/**", "tests/e2e/output/**"]
 }

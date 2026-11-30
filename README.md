@@ -8,11 +8,14 @@ subagent ごとの skills を、元のファイルからコピーして配置す
 
 ## 使い方
 
+[Bun](https://bun.com/) 1.4.5 以上が要る。Node.js では動かない。
+
 ```bash
-bun install
-bun run src/index.ts build path/to/omnc.yaml -o out/support-agent
+bunx omncc build path/to/omnc.yaml -o out/support-agent
 omnigent run out/support-agent
 ```
+
+常に使う場合は、`bun add -g omncc` で入れて `omncc build ...` で実行する。
 
 | オプション              | 内容                                            |
 | ----------------------- | ----------------------------------------------- |
@@ -49,3 +52,4 @@ omncc_resources:
 | [docs/develop/test-policy.md](docs/develop/test-policy.md)   | テストの種類とカバレッジの方針                    |
 | [docs/develop/ci.md](docs/develop/ci.md)                     | CI のジョブ、action の固定、fork からの PR の扱い |
 | [docs/develop/dependencies.md](docs/develop/dependencies.md) | Renovate と Dependabot による依存の更新           |
+| [docs/develop/release.md](docs/develop/release.md)           | release-please と npm への公開                    |

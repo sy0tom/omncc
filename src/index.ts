@@ -1,3 +1,4 @@
+#!/usr/bin/env bun
 import { CommanderError } from "commander";
 import { createCommand } from "@/cli";
 

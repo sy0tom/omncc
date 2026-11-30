@@ -1,4 +1,8 @@
 coverage
+dist
 tests/e2e/output
 bun.lock
 .github/workflows/actions.lock
+# release-please が書く
+CHANGELOG.md
+.release-please-manifest.json
