@@ -1,0 +1,9 @@
+skills: shared
+tools: [not-a-mapping]
+
+omncc_resources:
+  skills:
+    no-path: {}
+  agents:
+    "":
+      path: agents/empty.md

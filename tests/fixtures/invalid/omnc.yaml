@@ -1,0 +1,27 @@
+skills: [undefined-skill, missing-dir, file, no-skill-md]
+tools:
+  fn:
+    type: function
+    callable: pkg.fn
+  agents: [a, undefined-agent]
+
+omncc_resources:
+  skills:
+    missing-dir:
+      path: skills/missing
+    file:
+      path: skills/file.md
+    no-skill-md:
+      path: skills/no-skill-md
+    unreferenced:
+      path: skills/unreferenced
+  agents:
+    a:
+      path: agents/missing.md
+      tools:
+        agents: [b]
+    b:
+      tools:
+        agents: [a]
+    ../escape:
+      path: agents/escape.md

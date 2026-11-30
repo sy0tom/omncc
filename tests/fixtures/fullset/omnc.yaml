@@ -1,0 +1,74 @@
+spec_version: 1
+name: orchestrator
+description: Full-set fixture for the e2e test.
+instructions: prompts/orchestrator.md
+executor:
+  type: omnigent
+  config:
+    harness: codex
+    model: gpt-5.6-sol
+    reasoning_effort: high
+    web_search: false
+async: true
+cancellable: true
+os_env:
+  type: caller_process
+  cwd: .
+  sandbox:
+    type: none
+terminals:
+  shell:
+    command: bash
+    os_env: inherit
+guardrails:
+  policies:
+    blast_radius:
+      type: function
+      on: [tool_call]
+      function:
+        path: omnigent.inner.nessie.policies.blast_radius
+        arguments:
+          gate_pushes: false
+skills: [code-convention]
+tools:
+  github:
+    type: mcp
+    command: uv
+    args: [run, python, -m, my_package.github_mcp]
+  docs:
+    type: mcp
+    url: https://example.com/mcp
+    headers:
+      Authorization: Bearer ${TOKEN}
+  agents: [implementer, reviewer]
+
+omncc_resources:
+  skills:
+    code-convention:
+      path: skills/code-convention
+    code-implement:
+      path: skills/code-implement
+    code-review:
+      path: skills/code-review
+    unused:
+      path: skills/unused
+  agents:
+    implementer:
+      path: agents/implementer.md
+      description: Implements scoped tasks.
+      skills: [code-implement, code-convention]
+      executor:
+        type: omnigent
+        config:
+          harness: claude-sdk
+      os_env:
+        type: caller_process
+        cwd: .
+      tools:
+        agents: [tester]
+    tester:
+      path: agents/tester.md
+      skills: [code-convention]
+    reviewer:
+      path: agents/reviewer.md
+      skills: [code-review]

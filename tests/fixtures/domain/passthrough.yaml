@@ -1,0 +1,7 @@
+spec_version: 1
+name: root
+instructions: |
+  Multi-line instructions are inline,
+  so they are passed through as they are.
+os_env:
+  type: caller_process
