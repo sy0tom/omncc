@@ -54,7 +54,7 @@ jobs:
       # Trusted Publishing には npm 11.5.1 以上が要る
       - uses: actions/setup-node@v7.1.0
         with:
-          node-version: 24
+          node-version: 26
           registry-url: https://registry.npmjs.org
       - run: bun install --frozen-lockfile
       - run: npm publish --access public
