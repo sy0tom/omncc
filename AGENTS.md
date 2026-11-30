@@ -8,7 +8,8 @@ omncc 形式の YAML を omnigent のディレクトリ形式(bundle)に変換�
 - 層の依存の向き(cli → usecase → domain、infrastructure)を守る。domain ではファイルに触れない。
 - 別のディレクトリは `@/<ディレクトリ>` のエイリアスで、各ディレクトリの `index.ts` を通して import する。
 - omncc は omncc の設定だけを検証する。omnigent の設定の制約は omnigent に任せる。
-- コードを変えたら `bun run typecheck`、`bun run lint`、`bun run format:check`、`bun test` を通す。
+- コードを変えたら `bun run typecheck`、`bun run lint`、`bun run format:check`、
+  `bun test` を通す。
   ut のカバレッジは層ごとに 90% 以上を保つ(`bun run test:coverage`)。
 - pre-commit の hook を `--no-verify` で飛ばさない。
 - 仕様や開発の方法が変わるときは、`docs/` の該当ファイルも更新する。

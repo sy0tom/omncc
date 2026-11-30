@@ -4,6 +4,9 @@ pre-commit:
     - name: lint
       glob: "*.{ts,tsx,js,mjs,cjs}"
       run: bun x oxlint --deny-warnings {staged_files}
+    - name: lint-md
+      glob: "*.md"
+      run: bun x markdownlint-cli2 {staged_files}
     - name: format
       glob: "*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml}"
       run: bun x prettier --check {staged_files}

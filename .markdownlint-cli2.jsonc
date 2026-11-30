@@ -1,0 +1,15 @@
+{
+  "config": {
+    "MD013": {
+      "tables": false,
+    },
+  },
+  "ignores": [
+    "CLAUDE.md",
+    "coverage/**",
+    "node_modules/**",
+    // skill と agent の入力データ。e2e でコピー先と中身を比べる
+    "tests/fixtures/**",
+    "tests/e2e/output/**",
+  ],
+}

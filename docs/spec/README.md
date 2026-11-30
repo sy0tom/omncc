@@ -1,7 +1,9 @@
 # omncc の仕様
 
 omncc 形式の YAML を、omnigent のディレクトリ形式(bundle)に変換する。
-omnigent の設定は [AGENT_YAML_SPEC.md](https://github.com/omnigent-ai/omnigent/blob/main/docs/AGENT_YAML_SPEC.md) を見る。
+omnigent の設定は [AGENT_YAML_SPEC.md][agent-yaml-spec] を見る。
+
+[agent-yaml-spec]: https://github.com/omnigent-ai/omnigent/blob/main/docs/AGENT_YAML_SPEC.md
 
 ## CLI
 
@@ -47,7 +49,8 @@ omncc_resources:
       skills: [code-review]
 ```
 
-すべての設定を使った例は [tests/fixtures/fullset/omnc.yaml](../../tests/fixtures/fullset/omnc.yaml) にある。
+すべての設定を使った例は
+[tests/fixtures/fullset/omnc.yaml](../../tests/fixtures/fullset/omnc.yaml) にある。
 
 - `omncc_resources` 以外のキーは、omnigent の設定としてルートの `config.yaml` にそのまま引き継ぐ。
 - `omncc_resources` は omncc だけが解釈し、出力からは取り除く。
@@ -72,7 +75,8 @@ omncc_resources:
 
 - skill のディレクトリは、中身ごと `skills/<name>/` にコピーする。
 - skill は、参照したエージェントの bundle にだけコピーする。
-- agent の `path` のファイルは `AGENTS.md` としてコピーし、`path` と `skills` 以外のキーは `config.yaml` にそのまま入れる。
+- agent の `path` のファイルは `AGENTS.md` としてコピーする。
+  `path` と `skills` 以外のキーは `config.yaml` にそのまま入れる。
 - agent の `name` を省いたときは、リソース名を使う。
 - `tools.agents` の名前は `omncc_resources.agents` から探し、入れ子を含めて `agents/<name>/` を作る。
 - tools は `type: mcp` と `agents` だけを扱う。MCP の内容はそのまま引き継ぎ、MCP が参照するファイルはコピーしない。

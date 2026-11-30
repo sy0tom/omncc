@@ -6,7 +6,7 @@
 | ジョブ                 | 内容                                                                |
 | ---------------------- | ------------------------------------------------------------------- |
 | `typecheck`            | `bun run typecheck`                                                 |
-| `lint`                 | `bun run lint` と `bun run format:check`                            |
+| `lint`                 | `bun run lint`(oxlint と markdownlint)と `bun run format:check`     |
 | `test (test:coverage)` | ut を実行し、層ごとのカバレッジが 90% 以上かを確かめる              |
 | `test (test:it)`       | it を実行する                                                       |
 | `test (test:e2e)`      | e2e を実行する                                                      |
