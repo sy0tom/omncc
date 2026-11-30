@@ -4,10 +4,10 @@
 リリース PR を merge すると、tag と GitHub Release を作り、npm に公開する。
 workflow は [.github/workflows/release.yml](../../.github/workflows/release.yml)。
 
-| ジョブ           | 内容                                                                      |
-| ---------------- | ------------------------------------------------------------------------- |
-| `release-please` | リリース PR を作る、更新する。merge されたら tag と GitHub Release を作る |
-| `publish`        | リリースができたら、tag の時点を build して `npm publish` する            |
+| ジョブ           | 内容                                                                       |
+| ---------------- | -------------------------------------------------------------------------- |
+| `release-please` | リリース PR を作る、更新する。merge されたら tag と GitHub Release を作る  |
+| `publish`        | リリースができたら、承認を待ち、tag の時点を build して `npm publish` する |
 
 ## 版の決め方
 
@@ -30,11 +30,13 @@ squash merge では PR のタイトルが要約行になるので、PR のタイ
 npm には Trusted Publishing(GitHub Actions の OIDC)で公開し、npm のトークンを置かない。
 provenance も付く。
 
-| 設定                          | 場所                              | 値                                        |
-| ----------------------------- | --------------------------------- | ----------------------------------------- |
-| Trusted Publisher             | npmjs.com の omncc の Settings    | `sy0tom/omncc`、`release.yml`、環境 `npm` |
-| 変数 `NPM_TRUSTED_PUBLISHING` | GitHub の Settings → Variables    | `true` のときだけ `publish` が動く        |
-| 環境 `npm`                    | GitHub の Settings → Environments | `v*` の tag からだけ使える                |
+| 設定                          | 場所                              | 値                                                |
+| ----------------------------- | --------------------------------- | ------------------------------------------------- |
+| Trusted Publisher             | npmjs.com の omncc の Settings    | `sy0tom/omncc`、`release.yml`、環境 `npm`         |
+| 変数 `NPM_TRUSTED_PUBLISHING` | GitHub の Settings → Variables    | `true` のときだけ `publish` が動く                |
+| 環境 `npm`                    | GitHub の Settings → Environments | `v*` の tag からだけ使える。`sy0tom` の承認が要る |
+
+`publish` は承認を待って止まる。Actions の実行の画面で Review deployments から承認する。
 
 ## release-please のトークン
 
