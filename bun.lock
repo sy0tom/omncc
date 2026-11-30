@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "omncc",
+      "name": "@sy0tom/omncc",
       "dependencies": {
         "commander": "^15.1.0",
       },

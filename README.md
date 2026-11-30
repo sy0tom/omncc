@@ -11,11 +11,11 @@ subagent ごとの skills を、元のファイルからコピーして配置す
 [Bun](https://bun.com/) 1.4.5 以上が要る。Node.js では動かない。
 
 ```bash
-bunx omncc build path/to/omnc.yaml -o out/support-agent
+bunx @sy0tom/omncc build path/to/omnc.yaml -o out/support-agent
 omnigent run out/support-agent
 ```
 
-常に使う場合は、`bun add -g omncc` で入れて `omncc build ...` で実行する。
+常に使う場合は、`bun add -g @sy0tom/omncc` で入れて `omncc build ...` で実行する。
 
 | オプション              | 内容                                            |
 | ----------------------- | ----------------------------------------------- |
