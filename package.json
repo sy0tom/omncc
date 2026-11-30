@@ -1,12 +1,35 @@
 {
   "name": "omncc",
   "version": "0.0.0",
-  "description": "",
+  "description": "Build omnigent directory bundles from an omncc YAML config",
+  "keywords": [
+    "omnigent",
+    "agent",
+    "cli",
+    "bun"
+  ],
+  "homepage": "https://github.com/sy0tom/omncc#readme",
+  "bugs": "https://github.com/sy0tom/omncc/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sy0tom/omncc.git"
+  },
+  "license": "MIT",
   "author": "sy0tom",
-  "private": true,
   "type": "module",
+  "bin": {
+    "omncc": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "bun": ">=1.4.5"
+  },
   "scripts": {
     "prepare": "lefthook install",
+    "prepublishOnly": "bun run build",
+    "build": "bun build src/index.ts --target bun --packages external --outdir dist",
     "start": "bun run src/index.ts",
     "typecheck": "bun check",
     "lint": "bun run lint:ts && bun run lint:md",
@@ -20,17 +43,15 @@
     "test:e2e": "bun test tests/e2e",
     "test:coverage": "bun test tests/ut --coverage && bun scripts/checkLayerCoverage.ts"
   },
+  "dependencies": {
+    "commander": "^15.1.0"
+  },
   "devDependencies": {
     "@types/bun": "latest",
     "lefthook": "2.2.4",
     "markdownlint-cli2": "0.24.2",
     "oxlint": "1.96.0",
-    "prettier": "3.10.1"
-  },
-  "peerDependencies": {
+    "prettier": "3.10.1",
     "typescript": "^7"
-  },
-  "dependencies": {
-    "commander": "^15.1.0"
   }
 }

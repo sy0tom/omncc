@@ -6,7 +6,10 @@
   },
   "ignores": [
     "CLAUDE.md",
+    // release-please が書く
+    "CHANGELOG.md",
     "coverage/**",
+    "dist/**",
     "node_modules/**",
     // skill と agent の入力データ。e2e でコピー先と中身を比べる
     "tests/fixtures/**",

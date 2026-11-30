@@ -16,6 +16,7 @@ hook は stage したファイルに `oxlint`、`markdownlint-cli2`、`prettier 
 | コマンド                       | 内容                                                 |
 | ------------------------------ | ---------------------------------------------------- |
 | `bun run start build <config>` | `src/index.ts` から CLI を実行する                   |
+| `bun run build`                | 公開する `dist/index.js` を作る                      |
 | `bun test`                     | すべてのテストを実行する                             |
 | `bun run test:ut`              | ut だけを実行する(`test:it`、`test:e2e` も同じ)      |
 | `bun run test:coverage`        | ut のカバレッジを測り、層ごとに 90% 以上かを確かめる |
