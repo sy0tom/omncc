@@ -21,8 +21,9 @@ squash merge では PR のタイトルが要約行になるので、PR のタイ
 | `!` 付き、または `BREAKING CHANGE` | minor        | major      |
 | `chore`、`ci`、`docs`、`test` など | 上げない     | 上げない   |
 
-- 最初の版は、`release-please-config.json` の `release-as: 0.1.0` で固定している。
-  0.1.0 を出したら `release-as` を消す。
+- Conventional Commits でない要約行は、release-please が読めずに飛ばす。
+- 版を指定するときは、`release-please-config.json` の `packages."."` に `release-as` を足す。
+  その版を出したら `release-as` を消す。残すと、次のリリース PR も同じ版になる。
 - `CHANGELOG.md` と `.release-please-manifest.json` は release-please が書く。手で直さない。
 
 ## 公開の認証
@@ -71,5 +72,4 @@ Trusted Publisher は npm に既にあるパッケージにしか設定できな
 3. npmjs.com で omncc の Trusted Publisher を上の表のとおりに設定する。
    Publishing access は「Require two-factor authentication and disallow tokens」にする。
 4. 変数 `NPM_TRUSTED_PUBLISHING` を `true` にする。
-5. `release-please-config.json` の `release-as` を消す PR を出す。
    次のリリースから、`publish` が自動で公開する。
