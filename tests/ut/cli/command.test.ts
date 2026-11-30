@@ -9,6 +9,7 @@ import {
 } from "bun:test";
 import { createCommand } from "@/cli";
 import * as usecase from "@/usecase";
+import pkg from "../../../package.json" with { type: "json" };
 
 const execute = mock(async () => "/abs/out");
 
@@ -63,5 +64,11 @@ describe("omncc build", () => {
     await parse("build", "omnc.yaml");
 
     expect(execute).toHaveBeenLastCalledWith("omnc.yaml", {});
+  });
+});
+
+describe("omncc --version", () => {
+  test("package.json の version を使う", () => {
+    expect(createCommand().version()).toBe(pkg.version);
   });
 });

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test";
 import { join } from "node:path";
 import { main } from "@/index";
+import pkg from "../../package.json" with { type: "json" };
 import { fixtureConfig, useWorkDir } from "../helpers";
 
 const workDir = useWorkDir();
@@ -74,6 +75,18 @@ describe("main", () => {
 
     expect(await run("build", config, "-o", join(workDir(), "out"))).toBe(1);
     expect(error).toHaveBeenCalledWith(`Config file ${config} does not exist`);
+  });
+
+  test("--version のときは package.json の version を表示して 0 を返す", async () => {
+    const stdout = spyOn(process.stdout, "write").mockImplementation(
+      () => true,
+    );
+    try {
+      expect(await run("--version")).toBe(0);
+      expect(stdout).toHaveBeenCalledWith(`${pkg.version}\n`);
+    } finally {
+      stdout.mockRestore();
+    }
   });
 
   test("引数が足りないときは、commander のエラーを表示して 1 を返す", async () => {
