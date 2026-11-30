@@ -43,8 +43,8 @@ provenance も付く。
 
 1. GitHub App を作る(Settings → Developer settings → GitHub Apps)。
    - Webhook: 無効にする。
-   - Repository permissions: Contents と Pull requests を Read and write、
-     Metadata を Read-only。
+   - Repository permissions: Contents、Issues、Pull requests を Read and write、
+     Metadata を Read-only。Issues はリリース PR のラベルに使う。
 2. App を `sy0tom/omncc` だけに install する。
 3. omncc の Settings に登録する。
    - Variables: `RELEASE_APP_CLIENT_ID` に App の Client ID。
