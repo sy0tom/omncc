@@ -1,6 +1,6 @@
 {
   "name": "omncc",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Build omnigent directory bundles from an omncc YAML config",
   "keywords": [
     "omnigent",
