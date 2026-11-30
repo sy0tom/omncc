@@ -11,6 +11,9 @@
 - Renovate は、action の更新と同じ PR で `actions.lock` も作り直す。
   `gh actions-lock` のバージョンは `renovate.json` の `constraints.ghActionsLock` で固定し、
   CI の `actions-lock` のジョブと同じバージョンにそろえる。
+- Renovate の PR のタイトルは Conventional Commits にする(`semanticCommits`)。
+  `dependencies` の更新は `fix(deps):` で patch のリリースになり、
+  `devDependencies`、action、runner の更新は `chore(deps):` でリリースにならない。
 - Renovate は `vulnerabilityAlerts` を無効にしている。
   セキュリティ更新は、Dependabot alerts で検知し、Dependabot security updates が PR を作る。
 - `dependabot.yml` の `open-pull-requests-limit: 0` で、Dependabot の通常の更新は止めている。
