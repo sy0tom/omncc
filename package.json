@@ -6,8 +6,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prepare": "lefthook install",
     "start": "bun run src/index.ts",
     "typecheck": "bun check",
+    "lint": "oxlint --deny-warnings",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "bun test",
     "test:ut": "bun test tests/ut",
     "test:it": "bun test tests/it",
@@ -15,7 +19,10 @@
     "test:coverage": "bun test tests/ut --coverage && bun scripts/checkLayerCoverage.ts"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "lefthook": "2.2.4",
+    "oxlint": "1.95.0",
+    "prettier": "3.10.1"
   },
   "peerDependencies": {
     "typescript": "^7"

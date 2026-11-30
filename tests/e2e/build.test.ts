@@ -68,7 +68,7 @@ describe("omncc build (e2e)", () => {
       `${reviewer}/config.yaml`,
     ];
     expect(await listFiles(output)).toEqual(
-      [...Object.keys(copies), ...configs].sort(),
+      [...Object.keys(copies), ...configs].toSorted(),
     );
 
     for (const [copied, source] of Object.entries(copies)) {

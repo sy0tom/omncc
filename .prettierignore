@@ -1,0 +1,4 @@
+coverage
+tests/e2e/output
+bun.lock
+.github/workflows/actions.lock

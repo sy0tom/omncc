@@ -37,13 +37,13 @@ describe("makeTmpDirBeside", () => {
   });
 });
 
-describe("replaceOutputDir", () => {
-  async function makeTmpDirWith(file: string): Promise<string> {
-    const tmpDir = join(workDir(), "tmp");
-    await Bun.write(join(tmpDir, file), "new");
-    return tmpDir;
-  }
+async function makeTmpDirWith(file: string): Promise<string> {
+  const tmpDir = join(workDir(), "tmp");
+  await Bun.write(join(tmpDir, file), "new");
+  return tmpDir;
+}
 
+describe("replaceOutputDir", () => {
   test("出力先がなければ一時ディレクトリを移動する", async () => {
     const tmpDir = await makeTmpDirWith("new.txt");
     const output = join(workDir(), "out");
