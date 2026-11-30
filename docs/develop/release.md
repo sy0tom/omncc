@@ -28,14 +28,18 @@ squash merge では PR のタイトルが要約行になるので、PR のタイ
 
 ## 公開の認証
 
+npm には `@sy0tom/omncc` の名前で公開する。
+`omncc` は既存の `once` に近すぎるとして npm に拒否されるため、スコープを付けている。
+コマンドの名前は `bin` で決まるので `omncc` のまま。
+
 npm には Trusted Publishing(GitHub Actions の OIDC)で公開し、npm のトークンを置かない。
 provenance も付く。
 
-| 設定                          | 場所                              | 値                                                |
-| ----------------------------- | --------------------------------- | ------------------------------------------------- |
-| Trusted Publisher             | npmjs.com の omncc の Settings    | `sy0tom/omncc`、`release.yml`、環境 `npm`         |
-| 変数 `NPM_TRUSTED_PUBLISHING` | GitHub の Settings → Variables    | `true` のときだけ `publish` が動く                |
-| 環境 `npm`                    | GitHub の Settings → Environments | `v*` の tag からだけ使える。`sy0tom` の承認が要る |
+| 設定                          | 場所                                     | 値                                                |
+| ----------------------------- | ---------------------------------------- | ------------------------------------------------- |
+| Trusted Publisher             | npmjs.com の `@sy0tom/omncc` の Settings | `sy0tom/omncc`、`release.yml`、環境 `npm`         |
+| 変数 `NPM_TRUSTED_PUBLISHING` | GitHub の Settings → Variables           | `true` のときだけ `publish` が動く                |
+| 環境 `npm`                    | GitHub の Settings → Environments        | `v*` の tag からだけ使える。`sy0tom` の承認が要る |
 
 `publish` は承認を待って止まる。Actions の実行の画面で Review deployments から承認する。
 
@@ -58,18 +62,20 @@ provenance も付く。
 Trusted Publisher は npm に既にあるパッケージにしか設定できない。
 そのため、最初の版は手元から公開する。
 
-1. リリース PR(0.1.0)を merge する。`v0.1.0` の tag と GitHub Release ができる。
+0.1.0 は `omncc` の名前で npm に拒否されたため、npm での最初の版は 0.1.1 になる。
+
+1. リリース PR(0.1.1)を merge する。`v0.1.1` の tag と GitHub Release ができる。
    変数 `NPM_TRUSTED_PUBLISHING` がないので、`publish` は動かない。
 2. tag の時点から公開する。npm のアカウントで 2FA を有効にしておく。
 
    ```bash
-   git switch --detach v0.1.0
+   git switch --detach v0.1.1
    bun install --frozen-lockfile
    npm login
    npm publish --access public
    ```
 
-3. npmjs.com で omncc の Trusted Publisher を上の表のとおりに設定する。
+3. npmjs.com で `@sy0tom/omncc` の Trusted Publisher を上の表のとおりに設定する。
    Publishing access は「Require two-factor authentication and disallow tokens」にする。
 4. 変数 `NPM_TRUSTED_PUBLISHING` を `true` にする。
    次のリリースから、`publish` が自動で公開する。
